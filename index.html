@@ -311,4 +311,9 @@ function startLiveTimerFromStartTime(startTimestamp, stage){
 }
 
 // Default Firebase initialization
-matchRef.once("value").then(s=>{ if(!s.exists()) matchRef.set({stage:"PRE",scoreImpact:0,scoreWinners:0,goalScorers:[],liveComments:[],
+matchRef.once("value").then(s=>{ if(!s.exists()) matchRef.set({stage:"PRE",scoreImpact:0,scoreWinners:0,goalScorers:[],liveComments:[],loveCount:0,startTime:null}); });
+
+</script>
+
+</body>
+</html>
