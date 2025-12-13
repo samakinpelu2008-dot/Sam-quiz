@@ -3,14 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Impact FC vs Winners FC – Live Match</title>
+<title>Freshers Cup – IMPACT FC vs WINNERS FC</title>
 <style>
 body{
   margin:0; font-family:sans-serif; background:#0b8f2f; color:#fff; display:flex; justify-content:center; align-items:flex-start; min-height:100vh; padding:20px; box-sizing:border-box;
 }
 .card{
   background:#1e1e2f; width:100%; max-width:700px; border-radius:20px; padding:25px; box-shadow:0 15px 35px rgba(0,0,0,0.5);
-  position:relative;
 }
 .team-row{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;}
 .team{text-align:center; flex:1;}
@@ -24,8 +23,7 @@ body{
 .fan-section{background: rgba(255,255,255,0.05); border-radius:12px; padding:12px; margin-bottom:20px;}
 .fan-section input{width:70%; padding:6px; border-radius:8px; border:none; margin-right:5px;}
 .fan-section button{padding:6px 10px; border-radius:8px; border:none; cursor:pointer; background:#ffdd00; color:#000;}
-#fanComments p { background: rgba(255,255,255,0.1); padding:8px; border-radius:8px; margin:4px 0; position:relative; }
-.deleteBtn{ position:absolute; right:8px; top:4px; color:red; cursor:pointer; font-weight:bold; }
+#fanComments p { background: rgba(255,255,255,0.1); padding:8px; border-radius:8px; margin:4px 0; display:flex; justify-content:space-between; align-items:center;}
 .admin-btn{background:#ffdd00;color:#000;border:none;padding:8px 15px;border-radius:12px;cursor:pointer;margin-bottom:10px;}
 #adminPanel{display:none;margin-top:10px;background: rgba(255,255,255,0.15); padding:10px; border-radius:12px;}
 #adminPanel input, #adminPanel select, #adminPanel button{margin:5px 0;padding:6px;border-radius:8px;border:none;}
@@ -53,16 +51,23 @@ body{
   0% { opacity:1; transform: translateY(0) scale(1); }
   100% { opacity:0; transform: translateY(-500px) scale(1.5); }
 }
-#loveButton{ position:fixed; bottom:30px; right:30px; font-size:40px; cursor:pointer; user-select:none; z-index:999; }
-#likeCounter{
-  position:fixed; top:20px; left:20px; background:#000; color:#0f0; padding:8px 12px; border-radius:12px; font-weight:bold; font-size:18px; z-index:9999;
+#loveButton{ position:fixed; bottom:30px; right:30px; font-size:40px; cursor:pointer; user-select:none; }
+.deleteBtn{ margin-left:10px; color:red; cursor:pointer; font-weight:bold; }
+#likeCount {
+  position:fixed;
+  top:20px;
+  left:20px;
+  background:#000;
+  color:#00ff00;
+  padding:8px 12px;
+  border-radius:12px;
+  font-weight:bold;
+  font-size:16px;
+  z-index:9999;
 }
-#watchLiveBtn{background:#ffdd00;color:#000;padding:8px 12px;border:none;border-radius:12px; cursor:pointer; margin-bottom:10px;}
 </style>
 </head>
 <body>
-
-<div id="likeCounter">💚 0</div>
 
 <div class="card">
   <div id="liveBar"></div>
@@ -70,13 +75,13 @@ body{
 
   <div class="team-row">
     <div class="team">
-      <img src="https://i.ibb.co/B5Rh4FLS/IMG-20251213-102545.jpg" alt="Impact FC Logo">
-      <h2>Impact FC</h2>
+      <img src="https://i.ibb.co/B5Rh4FLS/IMG-20251213-102545.jpg" alt="IMPACT FC Logo">
+      <h2>IMPACT FC</h2>
     </div>
     <div class="vs" id="vsDisplay">VS</div>
     <div class="team">
-      <img src="https://i.ibb.co/ZR2JGNvc/IMG-20251213-102622.jpg" alt="Winners FC Logo">
-      <h2>Winners FC</h2>
+      <img src="https://i.ibb.co/ZR2JGNvc/IMG-20251213-102622.jpg" alt="WINNERS FC Logo">
+      <h2>WINNERS FC</h2>
     </div>
   </div>
 
@@ -84,7 +89,7 @@ body{
     <p><strong>Competition:</strong> Baptist football tournament'25</p>
     <p><strong>Stage:</strong> Final</p>
     <p><strong>Venue:</strong> Baptist Academy Field Obanikoro</p>
-    <p><strong>Time:</strong> 4:00 PM</p>
+    <p><strong>Kick Off:</strong> 4:00 PM</p>
     <p><strong>Date:</strong> 14th December</p>
   </div>
 
@@ -105,9 +110,7 @@ body{
     <div id="fanComments"></div>
   </div>
 
-  <button id="watchLiveBtn">Watch Live</button>
   <button class="admin-btn" id="adminBtn">Show Admin Controls</button>
-
   <div id="adminPanel">
     <label>Stage:</label>
     <select id="stageSelect">
@@ -119,15 +122,11 @@ body{
     </select>
     <button onclick="changeStage()">Update Stage</button><br>
 
-    <label>Set Timer (minutes per half):</label>
-    <input type="number" id="halfTimeInput" min="1" value="30">
-    <button onclick="updateHalfTime()">Update Time</button><br>
+    <label>CPE Score:</label><input type="number" id="cpeScore" min="0">
+    <button onclick="setScore('CPE')">Update</button><br>
 
-    <label>Impact FC Score:</label><input type="number" id="impactScore" min="0">
-    <button onclick="setScore('Impact')">Update</button><br>
-
-    <label>Winners FC Score:</label><input type="number" id="winnersScore" min="0">
-    <button onclick="setScore('Winners')">Update</button><br>
+    <label>FRM Score:</label><input type="number" id="frmScore" min="0">
+    <button onclick="setScore('FRM')">Update</button><br>
 
     <label>Goal Scorer:</label><input type="text" id="goalPlayer">
     <button onclick="addGoal()">Add Goal</button>
@@ -143,176 +142,207 @@ body{
 </div>
 
 <div id="loveButton">💚</div>
+<div id="likeCount">0</div>
 
+<!-- Firebase SDKs -->
 <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyA2AScPQkOE632znM9vvCahijtnronS3jU",
   authDomain: "fresherscuplive.firebaseapp.com",
   databaseURL: "https://fresherscuplive-default-rtdb.firebaseio.com",
   projectId: "fresherscuplive",
-  storageBucket: "fresherscuplive.appspot.com",
+  storageBucket: "fresherscuplive.firebasestorage.app",
   messagingSenderId: "502451588704",
   appId: "1:502451588704:web:56bd4d7fc98814cddfbd05"
 };
 firebase.initializeApp(firebaseConfig);
 const database = firebase.database();
-
 const matchRef = database.ref("match");
 const fanRef = database.ref("fanComments");
 const loveRef = database.ref("loveCount");
 const loveActionsRef = database.ref("loveActions");
-const watchLiveRef = database.ref("watchLiveLink");
+const liveLinkRef = database.ref("liveLink");
 
+// Admin password
 const adminPassword = "CPE2025";
 document.getElementById("adminBtn").addEventListener("click", ()=>{
   let pass = prompt("Enter admin password:");
-  if(pass===adminPassword){
+  if(pass === adminPassword){
     document.getElementById("adminPanel").style.display="block";
     document.getElementById("adminBtn").style.display="none";
-  }else alert("Wrong password!");
+  } else alert("Wrong password!");
 });
 
-let timerInterval = null;
-let halfMinutes = 30;
+// Initialize default match
+matchRef.once("value").then(s=>{
+  if(!s.val()){
+    matchRef.set({
+      stage:"PRE",
+      scoreCPE:0,
+      scoreFRM:0,
+      goalScorers:[],
+      liveComments:[],
+      startTime:null
+    });
+  }
+});
 
+// Match listener
+let timerInterval = null;
 matchRef.on("value", snapshot => {
-  const data = snapshot.val()||{};
-  document.getElementById("vsDisplay").textContent = (data.stage=="PRE")? "VS" : `${data.scoreImpact||0} - ${data.scoreWinners||0}`;
+  const data = snapshot.val();
+  if(!data) return;
+
+  document.getElementById("vsDisplay").textContent = (data.stage=="PRE")? "VS" : `${data.scoreCPE||0} - ${data.scoreFRM||0}`;
 
   // Goals
   const goalDiv = document.getElementById("goals");
-  goalDiv.innerHTML="";
+  goalDiv.innerHTML = "";
   if(data.goalScorers && data.goalScorers.length){
     data.goalScorers.forEach((g,i)=>{
-      const p=document.createElement("p"); p.textContent=g;
-      if(document.getElementById("adminPanel").style.display=="block"){
-        const btn=document.createElement("span");
-        btn.textContent="❌"; btn.className="deleteBtn";
-        btn.onclick=()=>deleteGoal(i);
-        p.appendChild(btn);
-      }
+      const p = document.createElement("p");
+      p.textContent = g;
       goalDiv.appendChild(p);
     });
-  }else goalDiv.textContent="None yet";
+  } else goalDiv.textContent = "None yet";
 
-  // Live comments
+  // Live Comments
   const liveDiv = document.getElementById("liveComments");
   liveDiv.innerHTML="";
   if(data.liveComments && data.liveComments.length){
-    data.liveComments.forEach((c,i)=>{
-      const p=document.createElement("p");
-      p.textContent=c;
-      if(document.getElementById("adminPanel").style.display=="block"){
-        const btn=document.createElement("span");
-        btn.textContent="❌"; btn.className="deleteBtn";
-        btn.onclick=()=>deleteComment(i);
-        p.appendChild(btn);
-      }
+    data.liveComments.forEach(c=>{
+      const p = document.createElement("p");
+      p.textContent = c;
       liveDiv.appendChild(p);
     });
   }
 
-  document.getElementById("liveBar").style.display = (["FH","HT","SH"].includes(data.stage))?"block":"none";
+  // Live bar
+  document.getElementById("liveBar").style.display = (["FH","HT","SH"].includes(data.stage)) ? "block":"none";
 
+  // Timer
   if(data.stage=="FH" || data.stage=="SH"){
     if(data.startTime) startLiveTimerFromStartTime(data.startTime, data.stage);
-  } else if(data.stage=="HT"){ document.getElementById("timer").textContent="HALF-TIME"; clearInterval(timerInterval); }
-  else if(data.stage=="FT"){ document.getElementById("timer").textContent="FULL-TIME"; clearInterval(timerInterval); }
+  } else if(data.stage=="HT"){
+    document.getElementById("timer").textContent="HALF-TIME";
+    clearInterval(timerInterval);
+  } else if(data.stage=="FT"){
+    document.getElementById("timer").textContent="FULL-TIME";
+    clearInterval(timerInterval);
+  }
+
+  // Notifications
+  if(data.goalScorers && data.goalScorers.length){
+    const lastGoal = data.goalScorers[data.goalScorers.length - 1];
+    if(!showNotification.lastGoal || showNotification.lastGoal!==lastGoal){
+      showNotification.lastGoal = lastGoal;
+      showNotification(`⚽ Goal: ${lastGoal}`);
+    }
+  }
+  if(!showNotification.lastStage || showNotification.lastStage!==data.stage){
+    showNotification.lastStage = data.stage;
+    if(data.stage=="HT") showNotification("⏸️ Half-time!");
+    else if(data.stage=="FT") showNotification("🏁 Full-time!");
+  }
 });
 
 // Fan comments
 fanRef.on("value", snapshot=>{
   const data = snapshot.val()||[];
-  const fanDiv = document.getElementById("fanComments"); fanDiv.innerHTML="";
+  const fanDiv = document.getElementById("fanComments");
+  fanDiv.innerHTML="";
   data.forEach(c=>{
-    const p=document.createElement("p"); p.textContent=c;
-    p.onclick=()=>{ if(prompt("Delete your comment? Type YES")=="YES") deleteUserComment(c); };
+    const p = document.createElement("p");
+    p.textContent=c.text;
+    if(c.uid === getUID()) { 
+      const btn = document.createElement("span"); btn.textContent="❌"; btn.className="deleteBtn";
+      btn.onclick = ()=>deleteFanComment(c.id);
+      p.appendChild(btn);
+    }
     fanDiv.appendChild(p);
   });
 });
 
-// Stage, Score, Goal, Commentary functions
-function changeStage(){
-  const stage=document.getElementById("stageSelect").value;
-  if(stage=="FH" || stage=="SH") matchRef.update({stage, startTime:Date.now()});
-  else matchRef.update({stage});
-}
-function updateHalfTime(){ halfMinutes=Number(document.getElementById("halfTimeInput").value)||30; }
-function setScore(team){
-  const val=(team=="Impact")? Number(document.getElementById("impactScore").value) : Number(document.getElementById("winnersScore").value);
-  if(team=="Impact") matchRef.update({scoreImpact:val}); else matchRef.update({scoreWinners:val});
-}
-function addGoal(){ const player=document.getElementById("goalPlayer").value.trim(); if(!player) return;
-matchRef.child("goalScorers").once("value").then(s=>{ let arr=s.val()||[]; arr.push(player); matchRef.update({goalScorers:arr}); });
-document.getElementById("goalPlayer").value="";}
-function deleteGoal(i){ matchRef.child("goalScorers").once("value").then(s=>{ let arr=s.val()||[]; arr.splice(i,1); matchRef.update({goalScorers:arr}); }); }
+// Functions
+function changeStage(){ const stage=document.getElementById("stageSelect").value; if(stage=="FH"||stage=="SH"){ matchRef.update({stage,startTime:Date.now()}); } else { matchRef.update({stage}); } }
+function setScore(team){ const val=(team=="CPE")? Number(document.getElementById("cpeScore").value):Number(document.getElementById("frmScore").value); if(team=="CPE") matchRef.update({scoreCPE:val}); else matchRef.update({scoreFRM:val}); }
+function addGoal(){ const player=document.getElementById("goalPlayer").value.trim(); if(!player) return; matchRef.child("goalScorers").once("value").then(s=>{ let arr=s.val()||[]; arr.push(player); matchRef.update({goalScorers:arr}); }); document.getElementById("goalPlayer").value=""; }
 function deleteAllGoals(){ matchRef.update({goalScorers:[]}); }
-
-function addCommentary(){ const text=document.getElementById("commentText").value.trim(); if(!text) return;
-matchRef.child("liveComments").once("value").then(s=>{ let arr=s.val()||[]; arr.push(text); matchRef.update({liveComments:arr}); });
-document.getElementById("commentText").value="";}
-function deleteComment(i){ matchRef.child("liveComments").once("value").then(s=>{ let arr=s.val()||[]; arr.splice(i,1); matchRef.update({liveComments:arr}); }); }
+function addCommentary(){ const text=document.getElementById("commentText").value.trim(); if(!text) return; matchRef.child("liveComments").once("value").then(s=>{ let arr=s.val()||[]; arr.push(text); matchRef.update({liveComments:arr}); }); document.getElementById("commentText").value=""; }
 function deleteAllComments(){ matchRef.update({liveComments:[]}); }
 
-function addFanComment(){
-  const text=document.getElementById("fanComment").value.trim(); if(!text) return;
-  fanRef.once("value").then(s=>{ let arr=s.val()||[]; arr.push(text); fanRef.set(arr); });
+function addFanComment(){ 
+  const text=document.getElementById("fanComment").value.trim();
+  if(!text) return;
+  const id=Date.now().toString(); 
+  fanRef.once("value").then(s=>{ let arr=s.val()||[]; arr.push({id,text,uid:getUID()}); fanRef.set(arr); });
   document.getElementById("fanComment").value="";
 }
-function deleteUserComment(c){
-  fanRef.once("value").then(s=>{ let arr=s.val()||[]; arr=arr.filter(x=>x!==c); fanRef.set(arr); });
+function getUID(){ // simple UID for demo
+  if(!localStorage.getItem("uid")) localStorage.setItem("uid",Date.now().toString());
+  return localStorage.getItem("uid");
 }
+function deleteFanComment(id){ fanRef.once("value").then(s=>{ let arr=s.val()||[]; arr=arr.filter(c=>c.id!==id); fanRef.set(arr); }); }
 
-// Hearts & Likes
-function spawnHeart(x,y){
-  const heart=document.createElement("div"); heart.className="floatingHeart"; heart.textContent="💚";
-  const left=Math.max(8, Math.min(window.innerWidth-32,x-12)); const top=Math.max(8, Math.min(window.innerHeight-32,y-12));
-  heart.style.left=left+"px"; heart.style.top=top+"px"; document.body.appendChild(heart);
-  setTimeout(()=>heart.remove(),1500);
-}
+function spawnHeart(x,y){ const heart=document.createElement("div"); heart.className="floatingHeart"; heart.textContent="💚"; heart.style.left=Math.max(8,Math.min(window.innerWidth-32,x-12))+"px"; heart.style.top=Math.max(8,Math.min(window.innerHeight-32,y-12))+"px"; document.body.appendChild(heart); setTimeout(()=>heart.remove(),1500); }
 
-document.getElementById("loveButton").addEventListener("click", e=>{
+document.getElementById("loveButton").addEventListener("click",e=>{
   spawnHeart(e.clientX,e.clientY);
   loveActionsRef.push({x:e.clientX,y:e.clientY,time:Date.now()});
-  loveRef.transaction(current => (current||0)+1);
+  loveRef.transaction(current=>{ return (current||0)+1; });
 });
 
-loveActionsRef.on("child_added", snapshot=>{
+loveActionsRef.on("child_added",snapshot=>{
+  const data=snapshot.val()||{};
   const randomX=Math.random()*(window.innerWidth-80)+40;
   const baseY=window.innerHeight-120;
   spawnHeart(randomX,baseY);
 });
 
-const likeCountDiv=document.getElementById("likeCounter");
-loveRef.on("value", snapshot=>{
-  let val=snapshot.val()||0;
-  if(val>=1000) val=(val/1000).toFixed(1)+"k";
-  likeCountDiv.innerHTML="💚 "+val;
+loveRef.on("value",snapshot=>{
+  let count=snapshot.val()||0;
+  if(count>=1000) count=(count/1000).toFixed(1)+"k";
+  document.getElementById("likeCount").textContent=count;
 });
 
-// Watch Live
-document.getElementById("watchLiveBtn").addEventListener("click", ()=>{
-  watchLiveRef.once("value").then(s=>{ const link=s.val(); if(link) window.open(link,"_blank"); else alert("Live unavailable"); });
-});
-function updateLiveLink(){ const link=document.getElementById("liveLink").value.trim(); watchLiveRef.set(link); }
-
-// Timer
-function startLiveTimerFromStartTime(startTimestamp, stage){
+function startLiveTimerFromStartTime(startTimestamp,stage){
   if(timerInterval) clearInterval(timerInterval);
   timerInterval=setInterval(()=>{
-    const now=Date.now(); let elapsed=Math.floor((now-startTimestamp)/60000);
+    const now=Date.now();
+    let elapsed=Math.floor((now-startTimestamp)/60000);
     let displayTime="";
-    if(stage=="FH"){ if(elapsed<=halfMinutes) displayTime=elapsed.toString(); else displayTime=`${halfMinutes} +${elapsed-halfMinutes}`; }
-    else if(stage=="SH"){ elapsed+=halfMinutes; if(elapsed<=halfMinutes*2) displayTime=elapsed.toString(); else displayTime=`${halfMinutes*2} +${elapsed-halfMinutes*2}`; }
+    if(stage=="FH"){ displayTime=(elapsed<=30)? elapsed.toString():`30 +${elapsed-30}`; }
+    else if(stage=="SH"){ elapsed+=30; displayTime=(elapsed<=60)? elapsed.toString():`60 +${elapsed-60}`; }
     document.getElementById("timer").textContent=displayTime;
   },1000);
 }
 
-// Default Firebase initialization
-matchRef.once("value").then(s=>{ if(!s.exists()) matchRef.set({stage:"PRE",scoreImpact:0,scoreWinners:0,goalScorers:[],liveComments:[],loveCount:0,startTime:null}); });
+function showNotification(message){
+  const notif=document.createElement("div");
+  notif.textContent=message;
+  notif.style.position="fixed";
+  notif.style.top="20px";
+  notif.style.right="20px";
+  notif.style.background="#000";
+  notif.style.color="#00ff00";
+  notif.style.padding="12px 20px";
+  notif.style.borderRadius="12px";
+  notif.style.boxShadow="0 4px 10px rgba(0,0,0,0.5)";
+  notif.style.zIndex=9999;
+  notif.style.fontWeight="bold";
+  notif.style.fontSize="14px";
+  document.body.appendChild(notif);
+  setTimeout(()=>{ notif.remove(); },4000);
+}
 
+// Watch live
+function updateLiveLink(){
+  const link=document.getElementById("liveLink").value.trim();
+  liveLinkRef.set(link);
+}
 </script>
 
 </body>
